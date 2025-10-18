@@ -128,7 +128,7 @@ const Muted = styled.p`
     color: #6b7280;
 `
 
-const StatusRow = styled.p`
+const StatusRow = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
