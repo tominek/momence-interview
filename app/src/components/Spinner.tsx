@@ -16,11 +16,16 @@ const spin = keyframes`
   to { transform: rotate(360deg); }
 `
 
-const StyledSpinner = styled.div`
-  width: var(--spinner-size, 18px);
-  height: var(--spinner-size, 18px);
-  border: var(--spinner-thickness, 2px) solid var(--spinner-track, #d1d5db);
-  border-top-color: var(--spinner-color, #3b82f6);
+const StyledSpinner = styled.div<{
+  $size: number;
+  $thickness: number;
+  $color: string;
+  $trackColor: string;
+}>`
+  width: ${({ $size }) => `${$size}px`} ;
+  height: ${({ $size }) => `${$size}px`} ;
+  border: ${({ $thickness, $trackColor }) => `${$thickness}px solid ${$trackColor}`} ;
+  border-top-color: ${({ $color }) => $color} ;
   border-radius: 50%;
   animation: ${spin} 800ms linear infinite;
 `
@@ -32,13 +37,15 @@ export function Spinner ({
   trackColor = '#d1d5db',
   className,
 }: SpinnerProps) {
-  const style = {
-    ['--spinner-size' as any]: `${size}px`,
-    ['--spinner-thickness' as any]: `${thickness}px`,
-    ['--spinner-color' as any]: color,
-    ['--spinner-track' as any]: trackColor,
-  }
-  return <StyledSpinner className={className} style={style}/>
+  return (
+    <StyledSpinner
+      className={className}
+      $size={size}
+      $thickness={thickness}
+      $color={color}
+      $trackColor={trackColor}
+    />
+  )
 }
 
 export default Spinner
