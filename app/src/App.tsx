@@ -1,20 +1,27 @@
 import React from 'react'
-import './App.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ConversionsSection from './components/ConversionsSection'
+import styled from 'styled-components'
 
 const queryClient = new QueryClient()
 
 function App () {
   return (
-    <div className="App">
-      <header className="App-header">
-        <QueryClientProvider client={queryClient}>
+    <div>
+      <QueryClientProvider client={queryClient}>
+        <Content>
           <ConversionsSection/>
-        </QueryClientProvider>
-      </header>
+        </Content>
+      </QueryClientProvider>
     </div>
   )
 }
 
 export default App
+
+const Content = styled.div`
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+`

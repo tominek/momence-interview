@@ -15,7 +15,7 @@ export default function ConversionsSection () {
 
   return (
     <div>
-      <ConversionForm data={data} />
+      <ConversionForm data={data} loading={isPending}/>
       {error
         ? <div>{error.message}</div>
         : <ConversionsTable items={data?.items} loading={isPending}/>}

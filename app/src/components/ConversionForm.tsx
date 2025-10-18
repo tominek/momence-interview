@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { ConversionItem, ConversionResponse } from '../types'
+import { ConversionResponse } from '../types'
 
 type ConversionFormProps = {
   data?: ConversionResponse
+  loading?: boolean
 }
 
-export default function ConversionForm ({ data }: ConversionFormProps) {
+export default function ConversionForm ({ data, loading }: ConversionFormProps) {
   const [czkAmount, setCzkAmount] = useState<string>('')
   const [code, setCode] = useState<string | undefined>(undefined)
 
-  const currencies: ConversionItem[] | undefined = data?.items
+  const currencies = data?.items
 
   useEffect(() => {
     if (!code && currencies && currencies.length > 0) {
@@ -33,14 +34,13 @@ export default function ConversionForm ({ data }: ConversionFormProps) {
       minimumFractionDigits: 2,
     }).format(converted)
 
-  const loading = !currencies
-  const empty = currencies?.length === 0
+  const empty = !data || currencies?.length === 0
 
   return (
     <Card>
       <Header>
         <Title>Convert CZK</Title>
-        {data?.timestamp && <Subtle>Rates as of {data.timestamp}</Subtle>}
+        <span>{data?.timestamp && <Subtle>Rates as of {data.timestamp}</Subtle>}</span>
       </Header>
 
       {loading ? (
@@ -101,6 +101,7 @@ const Card = styled.section`
 const Header = styled.div`
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     align-items: baseline;
     gap: 8px 16px;
     margin-bottom: 12px;
