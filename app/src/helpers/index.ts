@@ -1,9 +1,4 @@
-import { ConversionItem } from '../types'
-
-type ConversionResponse = {
-  items: ConversionItem[]
-  timestamp?: string
-}
+import { ConversionItem, ConversionResponse } from '../types'
 
 export function parseConversionResponse (data: string): ConversionResponse {
   let timestamp: string | undefined
