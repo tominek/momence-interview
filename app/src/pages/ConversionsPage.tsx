@@ -12,7 +12,7 @@ export default function ConversionsPage () {
 
   return (
     <Page>
-      {error && (
+      {error && !isFetching && (
         <Alert role="alert">
           {errorMessage}
           <button onClick={() => refetch()} disabled={isFetching} style={{ marginLeft: 8 }}>
