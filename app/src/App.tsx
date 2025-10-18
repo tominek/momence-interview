@@ -1,6 +1,6 @@
 import React from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import ConversionsSection from './components/ConversionsSection'
+import ConversionsPage from './pages/ConversionsPage'
 import styled from 'styled-components'
 
 const queryClient = new QueryClient()
@@ -10,7 +10,7 @@ function App () {
     <div>
       <QueryClientProvider client={queryClient}>
         <Content>
-          <ConversionsSection/>
+          <ConversionsPage/>
         </Content>
       </QueryClientProvider>
     </div>
