@@ -1,4 +1,4 @@
-import styled, { keyframes } from 'styled-components'
+import styled from 'styled-components'
 import { ConversionItem } from '../types'
 import Spinner from './Spinner'
 
@@ -24,22 +24,7 @@ type ConversionListProps = {
 }
 
 export default function ConversionsTable ({ items, loading }: ConversionListProps) {
-  if (loading && !items) {
-    return (
-      <StateContainer role="status" aria-live="polite" aria-busy="true">
-        <Spinner/>
-        <span>Loading conversions…</span>
-      </StateContainer>
-    )
-  }
-
-  if (!loading && !items) {
-    return (
-      <StateContainer role="status" aria-live="polite">
-        <span>No conversions to display.</span>
-      </StateContainer>
-    )
-  }
+  const hasItems = Array.isArray(items) && items.length > 0
 
   return (
     <TableWrapper>
@@ -54,9 +39,26 @@ export default function ConversionsTable ({ items, loading }: ConversionListProp
           </tr>
         </Thead>
         <tbody>
-        {items!.map((item: ConversionItem, index: number) => (
-          <ConversionsRow key={index} item={item}/>
-        ))}
+        {loading ? (
+          <tr>
+            <EmptyTd colSpan={5}>
+              <InlineState role="status" aria-live="polite" aria-busy="true">
+                <Spinner/>
+                <span>Loading conversions…</span>
+              </InlineState>
+            </EmptyTd>
+          </tr>
+        ) : hasItems ? (
+          items!.map((item: ConversionItem, index: number) => (
+            <ConversionsRow key={index} item={item}/>
+          ))
+        ) : (
+          <tr>
+            <EmptyTd colSpan={5}>
+              <span>No conversions to display.</span>
+            </EmptyTd>
+          </tr>
+        )}
         </tbody>
       </StyledTable>
     </TableWrapper>
@@ -104,27 +106,16 @@ const Td = styled.td`
     border-bottom: 1px solid #f0f2f5;
 `
 
-const fadeIn = keyframes`
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+const EmptyTd = styled.td`
+    padding: 24px 16px;
+    text-align: center;
+    color: #6b7280;
 `
 
-const StateContainer = styled.div`
+const InlineState = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
     gap: 12px;
-    padding: 24px;
-    color: #6b7280;
-    animation: ${fadeIn} 200ms ease-out;
 `
 
