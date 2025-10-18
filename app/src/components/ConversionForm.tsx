@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { ConversionResponse } from '../types'
+import Spinner from './Spinner'
 
 type ConversionFormProps = {
   data?: ConversionResponse
@@ -44,9 +45,14 @@ export default function ConversionForm ({ data, loading }: ConversionFormProps) 
       </Header>
 
       {loading ? (
-        <Muted>Loading rates…</Muted>
+        <StatusRow role="status" aria-live="polite" aria-busy="true">
+          <Spinner size={16}/>
+          <span>Loading rates…</span>
+        </StatusRow>
       ) : empty ? (
-        <Muted>No rates available.</Muted>
+        <StatusRow role="status" aria-live="polite" aria-busy="false">
+          <Muted>No rates available.</Muted>
+        </StatusRow>
       ) : (
         <FormRow>
           <Field>
@@ -95,7 +101,6 @@ const Card = styled.section`
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
     padding: 16px;
-    margin-bottom: 16px;
 `
 
 const Header = styled.div`
@@ -119,6 +124,15 @@ const Subtle = styled.span`
 `
 
 const Muted = styled.p`
+    margin: 8px 0 0;
+    color: #6b7280;
+`
+
+const StatusRow = styled.p`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
     margin: 8px 0 0;
     color: #6b7280;
 `

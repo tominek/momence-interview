@@ -1,5 +1,6 @@
 import styled, { keyframes } from 'styled-components'
 import { ConversionItem } from '../types'
+import Spinner from './Spinner'
 
 type ConversionListItemProps = {
   item: ConversionItem
@@ -118,23 +119,12 @@ const StateContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
     gap: 12px;
     padding: 24px;
     color: #6b7280;
     animation: ${fadeIn} 200ms ease-out;
 `
 
-const spin = keyframes`
-    to {
-        transform: rotate(360deg);
-    }
-`
-
-const Spinner = styled.div`
-    width: 18px;
-    height: 18px;
-    border: 2px solid #d1d5db;
-    border-top-color: #3b82f6;
-    border-radius: 50%;
-    animation: ${spin} 800ms linear infinite;
-`
