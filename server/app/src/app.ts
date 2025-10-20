@@ -8,7 +8,6 @@ app.get('/api/conversion-rates', async (_req: Request, res: Response) => {
   try {
     const r = await fetch(CNB_URL)
     const text = await r.text()
-    res.set('Access-Control-Allow-Origin', '*')
     res.type('text/plain').send(text)
   } catch (e) {
     res.status(502).json({ error: 'Upstream fetch failed' })
