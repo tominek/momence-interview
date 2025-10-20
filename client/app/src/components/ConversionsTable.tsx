@@ -39,7 +39,7 @@ export default function ConversionsTable ({ items, loading }: ConversionListProp
           </tr>
         </Thead>
         <tbody>
-        {loading ? (
+        {loading && !hasItems ? (
           <tr>
             <EmptyTd colSpan={5}>
               <InlineState role="status" aria-live="polite" aria-busy="true">

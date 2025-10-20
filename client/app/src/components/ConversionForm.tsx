@@ -41,10 +41,12 @@ export default function ConversionForm ({ data, loading }: ConversionFormProps) 
     <Card>
       <Header>
         <Title>Convert CZK</Title>
-        <span>{data?.timestamp && <Subtle>Rates as of {data.timestamp}</Subtle>}</span>
+        {loading && !empty
+          ? <Spinner size={16}/>
+          : <span>{data?.timestamp && <Subtle>Rates as of {data.timestamp}</Subtle>}</span>}
       </Header>
 
-      {loading ? (
+      {loading && empty ? (
         <StatusRow role="status" aria-live="polite" aria-busy="true">
           <Spinner size={16}/>
           <span>Loading rates…</span>
