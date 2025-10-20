@@ -42,7 +42,7 @@ export default function ConversionForm ({ data, loading }: ConversionFormProps) 
       <Header>
         <Title>Convert CZK</Title>
         {loading && !empty
-          ? <Spinner size={16}/>
+          ? <Spinner size={12}/>
           : <span>{data?.timestamp && <Subtle>Rates as of {data.timestamp}</Subtle>}</span>}
       </Header>
 
