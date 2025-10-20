@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express'
 
 const CNB_URL = process.env.CNB_URL || 'https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt'
+const PORT = process.env.PORT || 3001
 
 const app = express()
 
@@ -15,4 +16,4 @@ app.get('/api/conversion-rates', async (_req: Request, res: Response) => {
   }
 })
 
-app.listen(3001, () => console.log('Proxy on :3001'))
+app.listen(Number(PORT), () => console.log(`Proxy on http://localhost:${PORT}`))
