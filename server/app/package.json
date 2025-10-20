@@ -13,9 +13,11 @@
     "test": "npm run build && node --test"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^5.1.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/node": "^20.12.12",
     "tsx": "^4.19.0",
